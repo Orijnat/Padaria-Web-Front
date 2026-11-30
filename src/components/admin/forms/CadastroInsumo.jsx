@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Field } from '@/components/ui/Field';
 import { FormSection } from '@/components/ui/FormSection';
-import { CadHeader } from '@/components/ui/CadHeader';
 import { FormActions } from '@/components/ui/FormActions';
 import { inp, IC, focusBrown, blurBrown } from '@/components/ui/styles';
 export function CadastroInsumo({ editando, onSalvar, onCancelar }) {
@@ -30,11 +29,9 @@ export function CadastroInsumo({ editando, onSalvar, onCancelar }) {
             onSalvar(data);
     }
     const isLow = form.estoque !== '' && form.minimo !== '' && Number(form.estoque) <= Number(form.minimo);
-    return (<div className="flex-1 p-8 overflow-auto" style={{ maxWidth: 800 }}>
-      <CadHeader title={editando ? 'Editar Insumo' : 'Cadastro de Insumo'} subtitle="Registre uma nova matéria-prima no estoque" onVoltar={onCancelar} voltar="Insumos"/>
-      <form onSubmit={submit} className="flex flex-col gap-5">
+    return (<form onSubmit={submit} className="flex flex-col gap-5">
         <FormSection title="Identificação" icon="⬡">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Nome do insumo">
               <input type="text" value={form.nome} onChange={(e) => setF('nome', e.target.value)} placeholder="Ex: Farinha de trigo tipo 1" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -50,7 +47,7 @@ export function CadastroInsumo({ editando, onSalvar, onCancelar }) {
         </FormSection>
 
         <FormSection title="Controle de Estoque" icon="⬡">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Field label="Estoque atual" hint="quantidade disponível">
               <input type="number" step="0.01" min="0" value={form.estoque} onChange={(e) => setF('estoque', e.target.value)} placeholder="0" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -72,6 +69,5 @@ export function CadastroInsumo({ editando, onSalvar, onCancelar }) {
         </FormSection>
 
         <FormActions onCancel={onCancelar} label={editando ? 'Salvar Alterações' : 'Cadastrar Insumo'}/>
-      </form>
-    </div>);
+    </form>);
 }

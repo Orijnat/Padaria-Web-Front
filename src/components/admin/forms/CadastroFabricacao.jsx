@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Field } from '@/components/ui/Field';
 import { FormSection } from '@/components/ui/FormSection';
-import { CadHeader } from '@/components/ui/CadHeader';
 import { FormActions } from '@/components/ui/FormActions';
 import { inp, IC, focusBrown, blurBrown } from '@/components/ui/styles';
 export function CadastroFabricacao({ editando, produtos, funcionarios, onSalvar, onCancelar, }) {
@@ -29,9 +28,7 @@ export function CadastroFabricacao({ editando, produtos, funcionarios, onSalvar,
         else
             onSalvar(data);
     }
-    return (<div className="flex-1 p-8 overflow-auto" style={{ maxWidth: 800 }}>
-      <CadHeader title={editando ? 'Editar Ordem de Fabricação' : 'Ordem de Fabricação'} subtitle="Registre uma nova ordem de produção" onVoltar={onCancelar} voltar="Fabricação"/>
-      <form onSubmit={submit} className="flex flex-col gap-5">
+    return (<form onSubmit={submit} className="flex flex-col gap-5">
         <FormSection title="Produto a Fabricar" icon="⟳">
           <Field label="Produto">
             <select value={form.produtoId} onChange={(e) => setF('produtoId', e.target.value)} className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}>
@@ -56,7 +53,7 @@ export function CadastroFabricacao({ editando, produtos, funcionarios, onSalvar,
         </FormSection>
 
         <FormSection title="Planejamento" icon="◷">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Data de produção">
               <input type="date" value={form.data} onChange={(e) => setF('data', e.target.value)} className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -67,7 +64,7 @@ export function CadastroFabricacao({ editando, produtos, funcionarios, onSalvar,
         </FormSection>
 
         <FormSection title="Responsável e Status" icon="◷">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Funcionário responsável">
               <select value={form.funcionarioId} onChange={(e) => setF('funcionarioId', e.target.value)} className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}>
                 {funcionarios
@@ -88,6 +85,5 @@ export function CadastroFabricacao({ editando, produtos, funcionarios, onSalvar,
         </FormSection>
 
         <FormActions onCancel={onCancelar} label={editando ? 'Salvar Alterações' : 'Criar Ordem de Fabricação'}/>
-      </form>
-    </div>);
+    </form>);
 }

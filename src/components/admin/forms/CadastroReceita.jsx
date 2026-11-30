@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Field } from '@/components/ui/Field';
 import { FormSection } from '@/components/ui/FormSection';
-import { CadHeader } from '@/components/ui/CadHeader';
 import { FormActions } from '@/components/ui/FormActions';
 import { inp, IC, focusBrown, blurBrown } from '@/components/ui/styles';
 export function CadastroReceita({ editando, insumos, categorias, onSalvar, onCancelar, }) {
@@ -40,11 +39,9 @@ export function CadastroReceita({ editando, insumos, categorias, onSalvar, onCan
         else
             onSalvar(data);
     }
-    return (<div className="flex-1 p-8 overflow-auto" style={{ maxWidth: 900 }}>
-      <CadHeader title={editando ? 'Editar Receita' : 'Cadastro de Receita'} subtitle="Registre uma nova formulação ou receita artesanal" onVoltar={onCancelar} voltar="Receitas"/>
-      <form onSubmit={submit} className="flex flex-col gap-5">
+    return (<form onSubmit={submit} className="flex flex-col gap-5">
         <FormSection title="Informações Gerais" icon="◈">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Nome da receita">
               <input type="text" value={form.nome} onChange={(e) => setF('nome', e.target.value)} placeholder="Ex: Pão de Mel Artesanal" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -58,7 +55,7 @@ export function CadastroReceita({ editando, insumos, categorias, onSalvar, onCan
               </select>
             </Field>
           </div>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Field label="Rendimento">
               <input type="number" min="1" value={form.rendimento} onChange={(e) => setF('rendimento', e.target.value)} placeholder="Ex: 30" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -119,6 +116,5 @@ export function CadastroReceita({ editando, insumos, categorias, onSalvar, onCan
         </FormSection>
 
         <FormActions onCancel={onCancelar} label={editando ? 'Salvar Alterações' : 'Cadastrar Receita'}/>
-      </form>
-    </div>);
+    </form>);
 }

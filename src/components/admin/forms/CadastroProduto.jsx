@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Field } from '@/components/ui/Field';
 import { FormSection } from '@/components/ui/FormSection';
-import { CadHeader } from '@/components/ui/CadHeader';
 import { FormActions } from '@/components/ui/FormActions';
 import { inp, IC, focusBrown, blurBrown } from '@/components/ui/styles';
 export function CadastroProduto({ editando, receitas, categorias, onSalvar, onCancelar, }) {
@@ -30,11 +29,9 @@ export function CadastroProduto({ editando, receitas, categorias, onSalvar, onCa
         else
             onSalvar(data);
     }
-    return (<div className="flex-1 p-8 overflow-auto" style={{ maxWidth: 900 }}>
-      <CadHeader title={editando ? 'Editar Produto' : 'Cadastro de Produto'} subtitle="Adicione um produto ao catálogo de vendas da padaria" onVoltar={onCancelar} voltar="Produtos"/>
-      <form onSubmit={submit} className="flex flex-col gap-5">
+    return (<form onSubmit={submit} className="flex flex-col gap-5">
         <FormSection title="Informações do Produto" icon="◉">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Nome do produto">
               <input type="text" value={form.nome} onChange={(e) => setF('nome', e.target.value)} placeholder="Ex: Croissant de Presunto" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -51,7 +48,7 @@ export function CadastroProduto({ editando, receitas, categorias, onSalvar, onCa
           <Field label="Descrição para o cliente" hint="aparece no cardápio">
             <input type="text" value={form.descricao} onChange={(e) => setF('descricao', e.target.value)} placeholder="Ex: Folhado artesanal com presunto e queijo suíço" className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
           </Field>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Preço de venda" hint="R$">
               <input type="number" step="0.01" min="0" value={form.preco} onChange={(e) => setF('preco', e.target.value)} placeholder="0,00" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -73,6 +70,5 @@ export function CadastroProduto({ editando, receitas, categorias, onSalvar, onCa
         </FormSection>
 
         <FormActions onCancel={onCancelar} label={editando ? 'Salvar Alterações' : 'Cadastrar Produto'}/>
-      </form>
-    </div>);
+    </form>);
 }

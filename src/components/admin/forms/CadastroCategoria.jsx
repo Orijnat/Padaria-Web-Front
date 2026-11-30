@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Field } from '@/components/ui/Field';
 import { FormSection } from '@/components/ui/FormSection';
-import { CadHeader } from '@/components/ui/CadHeader';
 import { FormActions } from '@/components/ui/FormActions';
 import { inp, IC, focusBrown, blurBrown } from '@/components/ui/styles';
 const cores = [
@@ -39,9 +38,7 @@ export function CadastroCategoria({ editando, onSalvar, onCancelar, }) {
         else
             onSalvar(data);
     }
-    return (<div className="flex-1 p-8 overflow-auto" style={{ maxWidth: 700 }}>
-      <CadHeader title={editando ? 'Editar Categoria' : 'Cadastro de Categoria'} subtitle="Organize os produtos por categorias para o cardápio" onVoltar={onCancelar} voltar="Categorias"/>
-      <form onSubmit={submit} className="flex flex-col gap-5">
+    return (<form onSubmit={submit} className="flex flex-col gap-5">
         <FormSection title="Identidade da Categoria" icon="◧">
           <div className="flex items-center gap-6">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center text-2xl font-display font-semibold flex-shrink-0" style={{ background: form.cor + '22', border: `2px solid ${form.cor}`, color: form.cor }}>
@@ -84,6 +81,5 @@ export function CadastroCategoria({ editando, onSalvar, onCancelar, }) {
         </FormSection>
 
         <FormActions onCancel={onCancelar} label={editando ? 'Salvar Alterações' : 'Cadastrar Categoria'}/>
-      </form>
-    </div>);
+    </form>);
 }
