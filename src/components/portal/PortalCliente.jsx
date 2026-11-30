@@ -5,12 +5,17 @@ export function PortalCliente({ cliente, produtos, categorias, pedidos, onNovoPe
     const [carrinho, setCarrinho] = useState(new Map());
     const [obs, setObs] = useState('');
     const [pedidoFeito, setPedidoFeito] = useState(false);
+    const [erroPedido, setErroPedido] = useState('');
+    const [enviando, setEnviando] = useState(false);
     const [catFiltro, setCatFiltro] = useState(null);
     const ativos = produtos.filter((p) => p.ativo);
     const filtrados = catFiltro
         ? ativos.filter((p) => p.categoriaId === catFiltro)
         : ativos;
-    const meusPedidos = pedidos.filter((p) => p.clienteEmail.toLowerCase() === cliente.email.toLowerCase());
+    const meusPedidos = pedidos.filter((p) =>
+        p.clienteId === cliente.id ||
+        (p.clienteEmail && p.clienteEmail.toLowerCase() === cliente.email.toLowerCase())
+    );
     function addC(id) {
         setCarrinho((m) => new Map(m).set(id, (m.get(id) ?? 0) + 1));
     }
@@ -29,14 +34,16 @@ export function PortalCliente({ cliente, produtos, categorias, pedidos, onNovoPe
         const p = produtos.find((p) => p.id === id);
         return a + (p?.preco ?? 0) * q;
     }, 0);
-    function confirmar() {
-        if (carrinho.size === 0)
+    async function confirmar() {
+        if (carrinho.size === 0 || enviando)
             return;
+        setErroPedido('');
+        setEnviando(true);
         const itens = [...carrinho.entries()].map(([id, q]) => {
             const p = produtos.find((p) => p.id === id);
             return { produtoId: id, quantidade: q, precoUnit: p.preco };
         });
-        onNovoPedido({
+        const res = await onNovoPedido({
             clienteNome: cliente.nome,
             clienteEmail: cliente.email,
             itens,
@@ -45,6 +52,11 @@ export function PortalCliente({ cliente, produtos, categorias, pedidos, onNovoPe
             data: new Date().toISOString().split('T')[0],
             observacao: obs,
         });
+        setEnviando(false);
+        if (res && res.ok === false) {
+            setErroPedido(res.campos?.estoque || res.erro || 'Não foi possível enviar o pedido.');
+            return;
+        }
         setCarrinho(new Map());
         setObs('');
         setPedidoFeito(true);
@@ -77,7 +89,7 @@ export function PortalCliente({ cliente, produtos, categorias, pedidos, onNovoPe
 
       {pedidoFeito && (<div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(50,26,7,0.5)', backdropFilter: 'blur(2px)' }}>
           <div className="rounded-2xl px-10 py-8 text-center shadow-2xl fade-up" style={{ background: '#fff', border: '1px solid #e9d0aa' }}>
-            <div className="text-5xl mb-3">🥖</div>
+            <div className="w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center text-xl font-bold" style={{ background: '#f5e9d6', color: '#8a5420' }}>✓</div>
             <div className="font-display text-2xl font-semibold italic mb-1" style={{ color: '#321a07' }}>
               Pedido Realizado com Sucesso!
             </div>
@@ -153,7 +165,6 @@ export function PortalCliente({ cliente, produtos, categorias, pedidos, onNovoPe
                 </div>
 
                 {carrinho.size === 0 ? (<div className="py-8 text-center">
-                    <div className="text-3xl mb-2">🧺</div>
                     <p className="text-sm" style={{ color: '#c48d4a' }}>
                       Adicione itens do cardápio para pedir
                     </p>
@@ -187,8 +198,11 @@ export function PortalCliente({ cliente, produtos, categorias, pedidos, onNovoPe
                     color: '#321a07',
                     fontFamily: 'inherit',
                 }}/>
-                    <button onClick={confirmar} className="w-full py-3 rounded-xl text-sm font-semibold cursor-pointer shadow transition-all hover:brightness-110" style={{ background: '#8a5420', color: '#faf6f0' }}>
-                      Confirmar e Enviar Pedido
+                    {erroPedido && (<div className="mb-3 px-3 py-2 rounded-lg text-xs font-medium" style={{ background: '#fde8e8', color: '#b91c1c', border: '1px solid #f8b4b4' }}>
+                        {erroPedido}
+                      </div>)}
+                    <button onClick={confirmar} disabled={enviando} className="w-full py-3 rounded-xl text-sm font-semibold cursor-pointer shadow transition-all hover:brightness-110 disabled:opacity-60" style={{ background: '#8a5420', color: '#faf6f0' }}>
+                      {enviando ? 'Enviando...' : 'Confirmar e Enviar Pedido'}
                     </button>
                   </>)}
               </div>
@@ -206,7 +220,6 @@ export function PortalCliente({ cliente, produtos, categorias, pedidos, onNovoPe
             </div>
 
             {meusPedidos.length === 0 ? (<div className="text-center py-16 bg-white rounded-2xl border p-8" style={{ borderColor: '#e9d0aa' }}>
-                <div className="text-5xl mb-3">🧺</div>
                 <p className="text-base font-medium" style={{ color: '#4e2b0e' }}>
                   Você ainda não fez nenhum pedido.
                 </p>

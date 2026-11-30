@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Field } from '@/components/ui/Field';
 import { FormSection } from '@/components/ui/FormSection';
-import { CadHeader } from '@/components/ui/CadHeader';
 import { FormActions } from '@/components/ui/FormActions';
 import { inp, IC, focusBrown, blurBrown } from '@/components/ui/styles';
 const cargos = [
@@ -43,11 +42,9 @@ export function CadastroFuncionario({ editando, onSalvar, onCancelar, }) {
         else
             onSalvar(data);
     }
-    return (<div className="flex-1 p-8 overflow-auto" style={{ maxWidth: 800 }}>
-      <CadHeader title={editando ? 'Editar Funcionário' : 'Cadastro de Funcionário'} subtitle="Registre um novo colaborador na equipe da padaria" onVoltar={onCancelar} voltar="Funcionários"/>
-      <form onSubmit={submit} className="flex flex-col gap-5">
-        <FormSection title="Dados Pessoais" icon="👤">
-          <div className="grid grid-cols-2 gap-4">
+    return (<form onSubmit={submit} className="flex flex-col gap-5">
+        <FormSection title="Dados Pessoais" icon="•">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Nome completo">
               <input type="text" value={form.nome} onChange={(e) => setF('nome', e.target.value)} placeholder="Ex: Maria da Silva Santos" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -55,7 +52,7 @@ export function CadastroFuncionario({ editando, onSalvar, onCancelar, }) {
               <input type="text" value={form.cpf} onChange={(e) => setF('cpf', e.target.value)} placeholder="000.000.000-00" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="E-mail">
               <input type="email" value={form.email} onChange={(e) => setF('email', e.target.value)} placeholder="funcionario@padaria.com" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -65,8 +62,8 @@ export function CadastroFuncionario({ editando, onSalvar, onCancelar, }) {
           </div>
         </FormSection>
 
-        <FormSection title="Vínculo Empregatício" icon="💼">
-          <div className="grid grid-cols-2 gap-4">
+        <FormSection title="Vínculo Empregatício" icon="•">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Cargo">
               <select value={form.cargo} onChange={(e) => setF('cargo', e.target.value)} className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}>
                 {cargos.map((c) => (<option key={c}>{c}</option>))}
@@ -76,7 +73,7 @@ export function CadastroFuncionario({ editando, onSalvar, onCancelar, }) {
               <input type="date" value={form.dataAdmissao} onChange={(e) => setF('dataAdmissao', e.target.value)} required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Salário mensal" hint="R$">
               <input type="number" step="0.01" min="0" value={form.salario} onChange={(e) => setF('salario', e.target.value)} placeholder="0,00" required className={IC} style={inp()} onFocus={focusBrown} onBlur={blurBrown}/>
             </Field>
@@ -95,6 +92,5 @@ export function CadastroFuncionario({ editando, onSalvar, onCancelar, }) {
         </FormSection>
 
         <FormActions onCancel={onCancelar} label={editando ? 'Salvar Alterações' : 'Cadastrar Funcionário'}/>
-      </form>
-    </div>);
+    </form>);
 }
